@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Usuario</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #1a3a2f;
+      --brand-mid: #2d6a4f;
+      --brand-light: #52b788;
+      --brand-pale: #d8f3dc;
+      --accent: #f4845f;
+      --gold: #c9a84c;
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #1c1c1c;
+      --text-muted: #5c6b63;
+      --border: #d4d9d6;
+      --error: #c0392b;
+      --success: #2d6a4f;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(26,58,47,0.10);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ───── HEADER ───── */
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    .header-tag {
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ───── MAIN ───── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+    }
+
+    /* Card hero */
+    .card-hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%);
+      padding: 2rem 2rem 3.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      position: absolute;
+      bottom: -44px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 4px solid var(--card);
+      object-fit: cover;
+      background: var(--brand-pale);
+      display: block;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .avatar-edit {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 26px;
+      height: 26px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+
+    .avatar-edit svg { width: 12px; height: 12px; fill: white; }
+
+    .card-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .card-hero p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    /* ───── FORM ───── */
+    .form-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .field {
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    label span.req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fafaf9;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--brand-light);
+      box-shadow: 0 0 0 3px rgba(82,183,136,0.18);
+      background: #fff;
+    }
+
+    input.error { border-color: var(--error); }
+    input.valid { border-color: var(--brand-light); }
+
+    .field-icon {
+      position: absolute;
+      right: 12px;
+      bottom: 11px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* password strength */
+    .strength-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .strength-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+
+    .strength-label {
+      font-size: 0.72rem;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .err-msg {
+      font-size: 0.72rem;
+      color: var(--error);
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* Color picker row */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="color"] {
+      width: 52px;
+      height: 42px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      cursor: pointer;
+      background: #fafaf9;
+      flex-shrink: 0;
+    }
+
+    .color-name {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 2-col grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
+    }
+
+    /* Toggle password */
+    .pwd-wrapper { position: relative; }
+
+    .toggle-pwd {
+      position: absolute;
+      right: 12px;
+      bottom: 11px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Checkbox */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand-mid);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-row a { color: var(--brand-mid); text-decoration: none; }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--brand-mid);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit:hover { background: var(--brand); }
+    .btn-submit:active { transform: scale(0.99); }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .login-link a { color: var(--brand-mid); font-weight: 500; text-decoration: none; }
+
+    /* Success state */
+    .success-overlay {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      gap: 1rem;
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--brand-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .success-overlay h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--brand);
+    }
+
+    .success-overlay p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--brand);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 1.25rem 1rem;
+    }
+
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    footer nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer nav a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+
+    footer nav a:hover { color: #fff; }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 520px) {
+      main { padding: 1.5rem 0.75rem 2.5rem; }
+      .card-hero { padding: 1.5rem 1.5rem 3rem; }
+      .card-body { padding: 3rem 1.25rem 1.5rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card-hero h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header role="banner">
+  <a href="#" class="logo" aria-label="Ir al inicio">
+    <div class="logo-icon" aria-hidden="true">🌿</div>
+    <span class="logo-text">VerdeApp</span>
+  </a>
+  <span class="header-tag">Registro seguro</span>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main role="main">
+  <div class="card">
+
+    <!-- Hero con foto de perfil -->
+    <div class="card-hero" role="presentation">
+      <h1>Crear tu cuenta</h1>
+      <p>Únete a nuestra comunidad hoy</p>
+
+      <div class="avatar-wrapper">
+        <img
+          id="avatarImg"
+          class="avatar"
+          src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=verde&backgroundColor=d8f3dc"
+          alt="Foto de perfil de usuario"
+        />
+        <label class="avatar-edit" for="avatarInput" title="Cambiar foto" tabindex="0" role="button" aria-label="Cambiar foto de perfil">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none;" aria-hidden="true" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card-body">
+      <form id="regForm" novalidate aria-label="Formulario de registro de usuario">
+
+        <!-- Sección: Información personal -->
+        <div class="form-section">
+          <div class="section-label">Información personal</div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="nombre">Nombre <span class="req">*</span></label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ana" autocomplete="given-name" required />
+              <span class="err-msg" id="nombreErr">Ingresa tu nombre.</span>
+            </div>
+            <div class="field">
+              <label for="apellido">Apellido <span class="req">*</span></label>
+              <input type="text" id="apellido" name="apellido" placeholder="García" autocomplete="family-name" required />
+              <span class="err-msg" id="apellidoErr">Ingresa tu apellido.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="ana@ejemplo.com" autocomplete="email" required />
+            <span class="err-msg" id="emailErr">Ingresa un correo válido.</span>
+          </div>
+
+          <div class="field">
+            <label for="tel">Teléfono</label>
+            <input type="tel" id="tel" name="tel" placeholder="+52 55 1234 5678" autocomplete="tel" />
+          </div>
+        </div>
+
+        <!-- Sección: Perfil -->
+        <div class="form-section">
+          <div class="section-label">Perfil</div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="nacimiento">Fecha de nacimiento <span class="req">*</span></label>
+              <input type="date" id="nacimiento" name="nacimiento" required aria-describedby="nacimientoHint" />
+              <span class="hint" id="nacimientoHint">Debes ser mayor de 13 años.</span>
+              <span class="err-msg" id="nacimientoErr">Selecciona tu fecha de nacimiento.</span>
+            </div>
+
+            <div class="field">
+              <label for="colorFav">Color favorito</label>
+              <div class="color-row">
+                <input type="color" id="colorFav" name="colorFav" value="#52b788" title="Elige tu color favorito" />
+                <span class="color-name" id="colorText" aria-live="polite">#52b788</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pais">País <span class="req">*</span></label>
+            <input
+              type="text"
+              id="pais"
+              name="pais"
+              list="paises-list"
+              placeholder="Selecciona o escribe tu país…"
+              autocomplete="off"
+              required
+              aria-describedby="paisHint"
+            />
+            <span class="hint" id="paisHint">Elige de la lista o escribe tu país.</span>
+            <span class="err-msg" id="paisErr">Selecciona un país.</span>
+            <datalist id="paises-list">
+              <option value="Argentina">
+              <option value="Bolivia">
+              <option value="Brasil">
+              <option value="Chile">
+              <option value="Colombia">
+              <option value="Costa Rica">
+              <option value="Cuba">
+              <option value="Ecuador">
+              <option value="El Salvador">
+              <option value="España">
+              <option value="Guatemala">
+              <option value="Honduras">
+              <option value="México">
+              <option value="Nicaragua">
+              <option value="Panamá">
+              <option value="Paraguay">
+              <option value="Perú">
+              <option value="Puerto Rico">
+              <option value="República Dominicana">
+              <option value="Uruguay">
+              <option value="Venezuela">
+              <option value="Estados Unidos">
+              <option value="Canadá">
+              <option value="Alemania">
+              <option value="Francia">
+              <option value="Italia">
+              <option value="Reino Unido">
+              <option value="Japón">
+              <option value="China">
+              <option value="Australia">
+              <option value="Otro">
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Sección: Seguridad -->
+        <div class="form-section">
+          <div class="section-label">Seguridad</div>
+
+          <div class="field">
+            <label for="password">Contraseña <span class="req">*</span></label>
+            <div class="pwd-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Mín. 8 caracteres"
+                autocomplete="new-password"
+                required
+                aria-describedby="pwdStrengthLabel pwdHint"
+              />
+              <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Mostrar contraseña">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="strength-bar" role="progressbar" aria-label="Fortaleza de contraseña" aria-valuenow="0" aria-valuemin="0" aria-valuemax="4" id="strengthBar">
+              <div class="strength-seg" id="s1"></div>
+              <div class="strength-seg" id="s2"></div>
+              <div class="strength-seg" id="s3"></div>
+              <div class="strength-seg" id="s4"></div>
+            </div>
+            <div class="strength-label" id="pwdStrengthLabel" aria-live="polite"></div>
+            <span class="hint" id="pwdHint">Mínimo 8 caracteres, incluye letras y números.</span>
+            <span class="err-msg" id="passwordErr">La contraseña debe tener al menos 8 caracteres.</span>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Confirmar contraseña <span class="req">*</span></label>
+            <div class="pwd-wrapper">
+              <input
+                type="password"
+                id="confirm"
+                name="confirm"
+                placeholder="Repite tu contraseña"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="toggle-pwd" id="toggleConfirm" aria-label="Mostrar confirmación">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="err-msg" id="confirmErr">Las contraseñas no coinciden.</span>
+          </div>
+        </div>
+
+        <!-- Términos -->
+        <div class="field">
+          <div class="check-row">
+            <input type="checkbox" id="terminos" name="terminos" required />
+            <label for="terminos" style="margin:0; font-size:0.83rem; cursor:pointer;">
+              Acepto los <a href="#">Términos de servicio</a> y la <a href="#">Política de privacidad</a>
+            </label>
+          </div>
+          <span class="err-msg" id="terminosErr">Debes aceptar los términos.</span>
+        </div>
+
+        <button type="submit" class="btn-submit">Crear cuenta →</button>
+
+        <p class="login-link">¿Ya tienes cuenta? <a href="#">Inicia sesión</a></p>
+
+      </form>
+
+      <!-- Estado de éxito -->
+      <div class="success-overlay" id="successOverlay" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">🎉</div>
+        <h2>¡Registro exitoso!</h2>
+        <p>Tu cuenta ha sido creada correctamente. Revisa tu correo para confirmar.</p>
+        <button class="btn-submit" onclick="resetForm()" style="max-width:220px;">Volver al inicio</button>
+      </div>
+    </div><!-- /card-body -->
+
+  </div><!-- /card -->
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <p><strong>VerdeApp</strong> &copy; 2025 — Todos los derechos reservados</p>
+  <nav aria-label="Pie de página">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">Soporte</a>
+    <a href="#">Accesibilidad</a>
+  </nav>
+</footer>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+  /* ---- Avatar preview ---- */
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarImg   = document.getElementById('avatarImg');
+
+  avatarInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    avatarImg.src = url;
+  });
+
+  /* ---- Color picker ---- */
+  const colorFav  = document.getElementById('colorFav');
+  const colorText = document.getElementById('colorText');
+
+  colorFav.addEventListener('input', () => {
+    colorText.textContent = colorFav.value;
+  });
+
+  /* ---- Toggle password visibility ---- */
+  function toggleVisibility(btnId, inputId) {
+    const btn   = document.getElementById(btnId);
+    const input = document.getElementById(inputId);
+    btn.addEventListener('click', () => {
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
+  }
+
+  toggleVisibility('togglePwd', 'password');
+  toggleVisibility('toggleConfirm', 'confirm');
+
+  /* ---- Password strength ---- */
+  const pwdInput       = document.getElementById('password');
+  const segs           = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+  const strengthLabel  = document.getElementById('pwdStrengthLabel');
+  const strengthBar    = document.getElementById('strengthBar');
+
+  const levels = [
+    { color: '#e74c3c', label: 'Muy débil' },
+    { color: '#e67e22', label: 'Débil' },
+    { color: '#f1c40f', label: 'Moderada' },
+    { color: '#2ecc71', label: 'Fuerte' },
+  ];
+
+  function calcStrength(pwd) {
+    let score = 0;
+    if (pwd.length >= 8)  score++;
+    if (pwd.length >= 12) score++;
+    if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    return Math.min(score, 4);
+  }
+
+  pwdInput.addEventListener('input', () => {
+    const pwd   = pwdInput.value;
+    const score = calcStrength(pwd);
+
+    segs.forEach((seg, i) => {
+      seg.style.background = (pwd.length > 0 && i < score) ? levels[score - 1].color : 'var(--border)';
+    });
+
+    strengthBar.setAttribute('aria-valuenow', score);
+
+    if (pwd.length === 0) {
+      strengthLabel.textContent = '';
+    } else {
+      strengthLabel.textContent = levels[score - 1]?.label ?? '';
+      strengthLabel.style.color = levels[score - 1]?.color ?? '';
+    }
+  });
+
+  /* ---- Validation helpers ---- */
+  function showError(inputEl, errEl, show) {
+    errEl.style.display = show ? 'block' : 'none';
+    if (show) {
+      inputEl.classList.add('error');
+      inputEl.classList.remove('valid');
+    } else {
+      inputEl.classList.remove('error');
+      inputEl.classList.add('valid');
+    }
+  }
+
+  /* ---- Live validation ---- */
+  const fields = [
+    { id: 'nombre',    errId: 'nombreErr',    validate: v => v.trim().length > 0 },
+    { id: 'apellido',  errId: 'apellidoErr',  validate: v => v.trim().length > 0 },
+    { id: 'email',     errId: 'emailErr',     validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: 'nacimiento',errId: 'nacimientoErr',validate: v => v.length > 0 },
+    { id: 'pais',      errId: 'paisErr',      validate: v => v.trim().length > 0 },
+    { id: 'password',  errId: 'passwordErr',  validate: v => v.length >= 8 },
+    { id: 'confirm',   errId: 'confirmErr',   validate: v => v === pwdInput.value && v.length > 0 },
+  ];
+
+  fields.forEach(({ id, errId, validate }) => {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(errId);
+    el.addEventListener('blur', () => {
+      if (el.value !== '') showError(el, err, !validate(el.value));
+    });
+    el.addEventListener('input', () => {
+      if (el.classList.contains('error') || el.classList.contains('valid')) {
+        showError(el, err, !validate(el.value));
+      }
+    });
+  });
+
+  /* ---- Submit ---- */
+  const form = document.getElementById('regForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let valid = true;
+
+    fields.forEach(({ id, errId, validate }) => {
+      const el  = document.getElementById(id);
+      const err = document.getElementById(errId);
+      const ok  = validate(el.value);
+      showError(el, err, !ok);
+      if (!ok) valid = false;
+    });
+
+    /* terminos */
+    const terminos    = document.getElementById('terminos');
+    const terminosErr = document.getElementById('terminosErr');
+    if (!terminos.checked) {
+      terminosErr.style.display = 'block';
+      valid = false;
+    } else {
+      terminosErr.style.display = 'none';
+    }
+
+    if (valid) {
+      form.style.display = 'none';
+      document.getElementById('successOverlay').style.display = 'flex';
+    } else {
+      /* scroll to first error */
+      const firstErr = form.querySelector('.error');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ---- Reset ---- */
+  function resetForm() {
+    form.reset();
+    form.style.display = 'block';
+    document.getElementById('successOverlay').style.display = 'none';
+    colorText.textContent = colorFav.value;
+    segs.forEach(s => s.style.background = 'var(--border)');
+    strengthLabel.textContent = '';
+    form.querySelectorAll('input').forEach(i => {
+      i.classList.remove('error', 'valid');
+    });
+    document.querySelectorAll('.err-msg').forEach(e => e.style.display = 'none');
+    avatarImg.src = 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=verde&backgroundColor=d8f3dc';
+  }
+
+  /* ---- Set max date for birthdate (today) ---- */
+  document.getElementById('nacimiento').max = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
